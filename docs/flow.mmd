@@ -1,0 +1,36 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontSize: 15px
+    lineColor: "#666"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    useMaxWidth: false
+    nodeSpacing: 28
+    rankSpacing: 30
+    curve: basis
+---
+%% Source of docs/flow.png (the flow diagram in README.md), drawn with Mermaid 11 at 2x scale.
+%% After editing, redraw it (for example at https://mermaid.live) and replace flow.png.
+flowchart LR
+    IN["Image,<br/>targets,<br/>context"] --> MODE{"Mode"}
+    MODE -->|auto| NEON["Gemini 4 Neon<br/>finds look-alikes,<br/>writes the prompt"]
+    MODE -->|other modes| CP{"Custom<br/>prompt?"}
+    NEON -.->|optional| EDIT["You edit<br/>Neon's prompt"]
+    CP -->|no| TMPL["Built-in prompt"]
+    CP -->|yes| CUSTOM["Your prompt"]
+    NEON --> NB
+    EDIT -.-> NB
+    TMPL --> NB
+    CUSTOM --> NB
+    NB["Nano Banana 3<br/>repaints<br/>every slice"] --> OUT["Colours → labels<br/>clean-up, 3D vote"]
+
+    classDef gemini fill:#e3ecfa,stroke:#4a6fa5,color:#1a2a40
+    classDef banana fill:#fff1b8,stroke:#c9a227,color:#3a3000
+    classDef you fill:#e6f4e6,stroke:#5a9a5a,color:#173317
+    classDef plain fill:#f4f4f4,stroke:#999,color:#222
+    class NEON gemini
+    class NB banana
+    class EDIT,CUSTOM you
+    class IN,MODE,CP,TMPL,OUT plain

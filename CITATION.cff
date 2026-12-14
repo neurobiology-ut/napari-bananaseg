@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use BananaSeg, please cite the paper below (and this software)."
+title: "napari-bananaseg"
+type: software
+version: 0.1.0
+license: BSD-3-Clause
+repository-code: "https://github.com/neurobiology-ut/napari-bananaseg"
+authors:
+  - family-names: Kawai
+    given-names: Hiroki
+preferred-citation:
+  type: article
+  title: "BananaSeg: training-free organelle segmentation in electron microscopy with a generative image model"
+  authors:
+    - family-names: Sakano
+      given-names: Takumi
+    - family-names: Hirabayashi
+      given-names: Yusuke
+    - family-names: Kawai
+      given-names: Hiroki
+  journal: bioRxiv
+  status: preprint
+  doi: "10.64898/2026.12.15.774033"
+  url: "https://doi.org/10.64898/2026.12.15.774033"
+  year: 2026
+  month: 12

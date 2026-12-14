@@ -1,0 +1,10 @@
+name: napari-bananaseg
+display_name: BananaSeg
+contributions:
+  commands:
+    - id: napari-bananaseg.make_widget
+      python_name: napari_bananaseg._widget:BananaSegmentWidget
+      title: BananaSeg (Nano Banana 3 segmentation)
+  widgets:
+    - command: napari-bananaseg.make_widget
+      display_name: BananaSeg

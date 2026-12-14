@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "napari-bananaseg"
+version = "0.1.0"
+description = "BananaSeg: prompt-driven 2D/3D segmentation in napari, powered by Nano Banana 3"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Hiroki Kawai" }]
+classifiers = [
+    "Framework :: napari",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pillow",
+    "qtpy",
+    "google-genai>=3.9,<4",  # tested with 3.9 (needs the Interactions API)
+    "keyring",
+    "tifffile",
+]
+
+[project.urls]
+"Source Code" = "https://github.com/neurobiology-ut/napari-bananaseg"
+"Bug Tracker" = "https://github.com/neurobiology-ut/napari-bananaseg/issues"
+
+[project.optional-dependencies]
+testing = ["pytest", "pytest-qt", "pytest-timeout", "napari[pyqt6]"]
+
+[project.scripts]
+bananaseg = "napari_bananaseg.cli:main"
+
+[project.entry-points."napari.manifest"]
+napari-bananaseg = "napari_bananaseg:napari.yaml"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
